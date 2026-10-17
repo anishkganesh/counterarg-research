@@ -1,10 +1,12 @@
-# Counterarg
+# Counter-Research RAG
 
-Research prototypes for finding potentially opposing evidence in arXiv papers and generating a counterargument to a supplied statement.
+Retrieval-augmented generation for counter-research: given a research claim, it finds arXiv papers that argue against it and writes a counterargument grounded only in those papers.
+
+CIS 5300 course project at Penn, with Sravana Nuti. [Project report](https://drive.google.com/file/d/1wqhRYnFKDgSjhp-dr_i91FFt0HOyzW4-/view?usp=sharing)
 
 ## Overview
 
-This repository contains two distinct approaches: a notebook that combines local semantic embeddings with sentiment filtering, and a Python script that uses OpenAI embeddings, stance classification, PDF retrieval, and generation. It is an experimental research workflow, not a hosted application or a validated fact-checking system.
+This repository contains two approaches: a notebook that combines local semantic embeddings with sentiment filtering, and a Python script that uses OpenAI embeddings, stance classification, PDF retrieval, and generation. It runs locally as a research workflow, not as a hosted app.
 
 ## Features
 
@@ -24,6 +26,17 @@ This repository contains two distinct approaches: a notebook that combines local
 The script embeds metadata records, retrieves candidates, checks their stance, downloads selected papers, extracts text with PyPDF2, and sends source excerpts to a language model. Only a limited excerpt from each retrieved source is used for generation.
 
 Different sentiment does not establish logical contradiction. Likewise, a model-generated stance label or counterargument does not prove a claim false.
+
+## Results
+
+From the project report, measured against our strongest baseline (TF-IDF similarity combined with opposite sentiment):
+
+| Metric | Baseline | RAG system |
+| --- | --- | --- |
+| MRR | 0.25 | 0.58 |
+| BERT F1 | 0.53 | 0.69 |
+| BLEU | 0.21 | 0.32 |
+| ChatGPT Eval | 0.52 | 0.78 |
 
 ## Tech stack
 
@@ -60,7 +73,7 @@ The script uses the legacy pre-1.0 OpenAI Python interface. Installing a current
 
 Configure Kaggle credentials locally and obtain the `Cornell-University/arxiv` dataset. The workflow expects `arxiv-metadata-oai-snapshot.json` in the working location used by the code.
 
-`counterarg.py` contains an inline OpenAI key assignment. For a local run, replace that assignment with your own securely managed credential; exporting an environment variable alone does not override it. Do not reuse or redistribute a committed credential.
+`counterarg.py` reads your OpenAI key from the `OPENAI_API_KEY` environment variable.
 
 The script currently uses the full loaded metadata dataset, not the commented-out small sample. Index construction can consume substantial memory, time, and paid embedding requests. Review dataset size and the module-level execution before running it.
 
@@ -78,7 +91,7 @@ Running or importing the module can initialize the dataset/index and execute tha
 
 ## Validation
 
-No benchmark, accuracy evaluation, or automated tests are provided. Check retrieved paper identifiers, inspect source PDFs, assess whether evidence actually contradicts the claim, and compare generated statements with the cited excerpts. This documentation review did not download the dataset or execute paid model calls.
+The scores above come from the project report; the evaluation code is not included here, and there are no automated tests. When you run it yourself, check the retrieved paper IDs and compare the counterargument with the source excerpts.
 
 ## Deployment
 
@@ -93,4 +106,4 @@ There is no deployment configuration or application server. Use this repository 
 
 ## Attribution and license
 
-The dataset and models are supplied by their respective publishers. No standalone project license file is included; this README does not grant a new license.
+The dataset and models belong to their publishers. No license file is included.

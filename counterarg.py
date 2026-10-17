@@ -58,7 +58,7 @@ data = data[['id', 'authors', 'title', 'categories', 'abstract']]
 # We'll use OpenAI embeddings for demonstration. You need to set your openai api key.
 import openai
 
-openai.api_key = "REDACTED"  # Replace with your key or load from env variable.
+openai.api_key = os.environ["OPENAI_API_KEY"]  # set OPENAI_API_KEY in your environment
 
 # We'll create embeddings for each abstract. This might be very large for 1.7M abstracts.
 # In practice, you would need batch processing, caching, and possibly a vector store like FAISS or Chroma.
