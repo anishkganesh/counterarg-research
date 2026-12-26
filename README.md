@@ -35,11 +35,11 @@ Python, Jupyter, FAISS, Sentence Transformers, Hugging Face Transformers, OpenAI
 git clone https://github.com/anishkganesh/counterarg-research.git
 cd counterarg-research
 python -m venv .venv && source .venv/bin/activate
-pip install jupyter pandas numpy faiss-cpu sentence-transformers transformers torch kaggle
+pip install -r requirements.txt
 jupyter notebook counter_research.ipynb
 ```
 
-For the script, also run `pip install requests PyPDF2 scikit-learn tqdm beautifulsoup4 'openai<1'`, set `OPENAI_API_KEY`, then `python counterarg.py`. Both versions need the `Cornell-University/arxiv` metadata file from Kaggle.
+For the script, set `OPENAI_API_KEY`, then run `python counterarg.py`. Both versions need the `Cornell-University/arxiv` metadata file from Kaggle.
 
 ## Notes
 
