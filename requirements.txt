@@ -1,0 +1,16 @@
+jupyter
+pandas
+numpy
+torch
+transformers
+sentence-transformers
+faiss-cpu
+scikit-learn
+kaggle
+tqdm
+
+# Only for counterarg.py
+openai<1
+requests
+beautifulsoup4
+PyPDF2
